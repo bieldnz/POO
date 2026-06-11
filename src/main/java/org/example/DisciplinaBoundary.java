@@ -6,7 +6,6 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -24,7 +23,6 @@ public class DisciplinaBoundary implements Tela {
 
     private TextField txtNome = new TextField();
     private TextField txtCargaHoraria = new TextField();
-    private ComboBox<Curso> cmbCurso = new ComboBox<>();
 
     private DisciplinaControl control = new DisciplinaControl();
 
@@ -35,18 +33,11 @@ public class DisciplinaBoundary implements Tela {
         BorderPane panPrincipal = new BorderPane();
         GridPane paneCampos = new GridPane();
 
-        // Recarrega os cursos para garantir que a lista esteja atualizada
-        control.carregarCursos();
-        cmbCurso.setItems(control.getListaCursos());
-
         paneCampos.add(new Label("Nome"), 0, 0);
         paneCampos.add(txtNome, 1, 0);
         
         paneCampos.add(new Label("Carga Horária"), 0, 1);
         paneCampos.add(txtCargaHoraria, 1, 1);
-
-        paneCampos.add(new Label("Curso"), 0, 2);
-        paneCampos.add(cmbCurso, 1, 2);
 
         Button btnSalvar = new Button("Salvar");
         btnSalvar.setOnAction(e -> {
@@ -59,8 +50,8 @@ public class DisciplinaBoundary implements Tela {
             control.pesquisar();
         });
 
-        paneCampos.add(btnSalvar, 0, 3);
-        paneCampos.add(btnPesquisar, 1, 3);
+        paneCampos.add(btnSalvar, 0, 2);
+        paneCampos.add(btnPesquisar, 1, 2);
 
         // Safe loading of btnNovo image
         Button btnNovo = new Button("Limpar");
@@ -85,7 +76,6 @@ public class DisciplinaBoundary implements Tela {
 
         Bindings.bindBidirectional(txtNome.textProperty(), control.nomeProperty());
         Bindings.bindBidirectional(txtCargaHoraria.textProperty(), control.cargaHorariaProperty());
-        Bindings.bindBidirectional(cmbCurso.valueProperty(), control.cursoSelecionadoProperty());
 
         // Criar as colunas da tabela
         TableColumn<Disciplina, String> colNome = new TableColumn<>("Nome");
@@ -98,19 +88,6 @@ public class DisciplinaBoundary implements Tela {
             itemData -> new ReadOnlyStringWrapper(String.valueOf(itemData.getValue().getCargaHoraria()))
         );
 
-        TableColumn<Disciplina, String> colCurso = new TableColumn<>("Curso");
-        colCurso.setCellValueFactory(itemData -> {
-            long cId = itemData.getValue().getCursoId();
-            String cursoStr = "";
-            for (Curso c : control.getListaCursos()) {
-                if (c.getId() == cId) {
-                    cursoStr = c.getNome() + " (" + c.getPeriodo() + ")";
-                    break;
-                }
-            }
-            return new ReadOnlyStringWrapper(cursoStr);
-        });
-
         TableColumn<Disciplina, Void> colAcoes = new TableColumn<>("Ações");
 
         table.getSelectionModel().selectedItemProperty().addListener(
@@ -119,7 +96,6 @@ public class DisciplinaBoundary implements Tela {
 
         table.getColumns().add(colNome);
         table.getColumns().add(colCargaHoraria);
-        table.getColumns().add(colCurso);
         table.getColumns().add(colAcoes);
 
         table.setItems(control.getLista());

@@ -20,15 +20,11 @@ public class CursoDAOImplementation implements CursoDAO {
     public CursoDAOImplementation() { 
         try { 
             Class.forName("org.mariadb.jdbc.Driver");
-            System.out.println("Driver Carregado...");
             con = DriverManager.getConnection(DB_URI, DB_USER, DB_PASS);
-            System.out.println("Conectado no banco de dados...");
             criarTabela();
         } catch (ClassNotFoundException e) { 
-            System.out.println("Erro ao carregar o Driver");
             e.printStackTrace();
         } catch (SQLException e) { 
-            System.out.println("Erro ao conectar no banco de dados");
             e.printStackTrace();
         }
     }
@@ -42,9 +38,7 @@ public class CursoDAOImplementation implements CursoDAO {
                          ")";
             Statement stmt = con.createStatement();
             stmt.execute(sql);
-            System.out.println("Tabela curso verificada/criada com sucesso.");
         } catch (SQLException e) {
-            System.out.println("Erro ao criar a tabela curso");
             e.printStackTrace();
         }
     }
@@ -58,9 +52,7 @@ public class CursoDAOImplementation implements CursoDAO {
             stm.setString(1, c.getNome());
             stm.setString(2, c.getPeriodo());
             stm.executeUpdate();
-            System.out.println("Curso inserido com sucesso");
         } catch (SQLException e) { 
-            System.out.println("Erro ao inserir curso no banco de dados");
             e.printStackTrace();
         }
     }
@@ -73,9 +65,7 @@ public class CursoDAOImplementation implements CursoDAO {
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setLong(1, c.getId());
             stm.executeUpdate();
-            System.out.println("Curso apagado com sucesso");
         } catch (SQLException e) { 
-            System.out.println("Erro ao apagar curso no banco de dados");
             e.printStackTrace();
         }
     }
@@ -90,9 +80,7 @@ public class CursoDAOImplementation implements CursoDAO {
             stm.setString(2, c.getPeriodo());
             stm.setLong(3, id);
             stm.executeUpdate();
-            System.out.println("Curso atualizado com sucesso");
         } catch (SQLException e) { 
-            System.out.println("Erro ao atualizar curso no banco de dados");
             e.printStackTrace();
         }
     }
@@ -106,7 +94,6 @@ public class CursoDAOImplementation implements CursoDAO {
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, "%" + nome + "%");
             ResultSet rs = stm.executeQuery();
-            System.out.println("Cursos selecionados com sucesso");
             while (rs.next()) { 
                 long id = rs.getLong("id");
                 String nomeCurso = rs.getString("nome");
@@ -119,7 +106,6 @@ public class CursoDAOImplementation implements CursoDAO {
                 lista.add(c); 
             }
         } catch (SQLException e) { 
-            System.out.println("Erro ao pesquisar cursos no banco de dados");
             e.printStackTrace();
         }
         return lista;

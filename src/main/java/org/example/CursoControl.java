@@ -45,7 +45,6 @@ public class CursoControl {
 
     public void salvar() {
         Curso c = toEntity();
-        System.out.println("ID do Curso ==> " + c.getId());
         if (id.get() > 0) {
             dao.atualizar(id.get(), c);
         } else {

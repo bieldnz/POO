@@ -4,7 +4,6 @@ public class Disciplina {
     private long id;
     private String nome;
     private int cargaHoraria;
-    private long cursoId;
 
     public long getId() {
         return id;
@@ -30,14 +29,6 @@ public class Disciplina {
         this.cargaHoraria = cargaHoraria;
     }
 
-    public long getCursoId() {
-        return cursoId;
-    }
-
-    public void setCursoId(long cursoId) {
-        this.cursoId = cursoId;
-    }
-
     @Override
     public String toString() {
         return this.nome + " (" + this.cargaHoraria + "h)";
@@ -47,8 +38,7 @@ public class Disciplina {
     public boolean equals(Object o) {
         if (o instanceof Disciplina disc) {
             if (disc.getNome() != null && disc.getNome().equals(getNome()) &&
-                disc.getCargaHoraria() == getCargaHoraria() &&
-                disc.getCursoId() == getCursoId()) {
+                disc.getCargaHoraria() == getCargaHoraria()) {
                 return true;
             }
         }

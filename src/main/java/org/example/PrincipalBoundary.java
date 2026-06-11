@@ -13,6 +13,7 @@ import java.util.ArrayList;
 
 import org.example.AlunoBoundary;
 import org.example.CursoBoundary;
+import org.example.ProfessorBoundary;
 
 public class PrincipalBoundary extends Application {
 
@@ -39,12 +40,14 @@ public class PrincipalBoundary extends Application {
         MenuItem itemAluno = new MenuItem("Aluno");
         MenuItem itemCurso = new MenuItem("Curso");
         MenuItem itemDisciplina = new MenuItem("Disciplina");
+        MenuItem itemProfessor = new MenuItem("Professor");
 
         itemAluno.setOnAction(e -> pane.setCenter(new AlunoBoundary().render()));
         itemCurso.setOnAction(e -> pane.setCenter(new CursoBoundary().render()));
         itemDisciplina.setOnAction(e -> pane.setCenter(new DisciplinaBoundary().render()));
+        itemProfessor.setOnAction(e -> pane.setCenter(new ProfessorBoundary().render()));
 
-        menuCadastro.getItems().addAll(itemAluno, itemCurso, itemDisciplina);
+        menuCadastro.getItems().addAll(itemAluno, itemCurso, itemDisciplina, itemProfessor);
 
         menuBar.getMenus().clear();
         menuBar.getMenus().add(menuCadastro);
